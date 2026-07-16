@@ -34,7 +34,7 @@ export default function NotFoundPage() {
           <Button
             asChild
             size="lg"
-            className="bg-brand text-background rounded-lg px-8 py-6 shadow-lg shadow-brand/20 transition-all hover:scale-105"
+            className="bg-brand! text-background rounded-lg px-8 py-6 shadow-lg shadow-brand/20 transition-all hover:scale-105"
           >
             <Link href="/dashboard/admin">
               <ArrowLeft className="mr-2 h-5 w-5" /> Back to Dashboard
