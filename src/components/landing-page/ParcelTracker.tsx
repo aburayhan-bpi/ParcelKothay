@@ -182,29 +182,28 @@ export const ParcelTracker = () => {
                         ? "Arriving today! Keep an eye out for your courier."
                         : data.data.estimatedDelivery
                           ? `Estimated delivery by ${formatSidebarDate(data.data.estimatedDelivery)}`
-                          : data.data.timeInTransit &&
-                              data.data.timeInTransit !== "Pending"
+                          : data.data.timeInTransit && data.data.timeInTransit !== "-" && data.data.timeInTransit !== "Pending"
                             ? `Time in transit: ${data.data.timeInTransit}`
                             : "Tracking journey in progress..."}
                   </p>
                 </div>
 
                 {/* Milestone Stepper */}
-                <div className="relative w-full max-w-2xl mx-auto">
+                <div className="relative w-full max-w-2xl mx-auto pb-10">
                   {/* Background Track */}
-                  <div className="absolute top-[11px] left-0 w-full h-2 bg-gray-100 rounded-full"></div>
+                  <div className="absolute top-[12px] left-0 w-full h-1 bg-gray-100 rounded-full"></div>
 
                   {/* Active Track */}
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${data.data.progress}%` }}
                     transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-                    className={`absolute top-[11px] left-0 h-2 rounded-full z-0 ${
+                    className={`absolute top-[12px] left-0 h-1 rounded-full z-0 ${
                       data.data.status === "Delivered"
-                        ? "bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.5)]"
+                        ? "bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.5)]"
                         : data.data.status === "Exception"
-                          ? "bg-destructive shadow-[0_0_12px_rgba(239,68,68,0.5)]"
-                          : "bg-primary shadow-[0_0_12px_rgba(37,99,235,0.5)]"
+                          ? "bg-destructive shadow-[0_0_6px_rgba(239,68,68,0.5)]"
+                          : "bg-primary shadow-[0_0_6px_rgba(37,99,235,0.5)]"
                     }`}
                   />
 
@@ -225,7 +224,7 @@ export const ParcelTracker = () => {
                       return (
                         <div
                           key={idx}
-                          className="flex flex-col items-center gap-3"
+                          className="relative flex flex-col items-center"
                         >
                           <motion.div
                             initial={{ scale: 0 }}
@@ -234,7 +233,7 @@ export const ParcelTracker = () => {
                               delay: 0.5 + idx * 0.1,
                               type: "spring",
                             }}
-                            className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-500 ${
+                            className={`w-7 h-7 rounded-full flex items-center justify-center relative z-10 transition-colors duration-500 ${
                               isCompleted
                                 ? data.data!.status === "Delivered"
                                   ? "bg-green-500"
@@ -246,15 +245,18 @@ export const ParcelTracker = () => {
                               <CheckCircle2 className="w-4 h-4 text-white" />
                             )}
                           </motion.div>
-                          <span
-                            className={`text-[11px] md:text-xs font-bold uppercase tracking-wider ${
-                              isCompleted || isCurrent
-                                ? "text-gray-900"
-                                : "text-gray-400"
-                            }`}
-                          >
-                            {step.label}
-                          </span>
+                          
+                          <div className="absolute top-9 left-1/2 -translate-x-1/2 w-[75px] sm:w-[100px] text-center">
+                            <span
+                              className={`text-[9px] sm:text-xs font-bold uppercase tracking-wider leading-tight sm:leading-normal block ${
+                                isCompleted || isCurrent
+                                  ? "text-gray-900"
+                                  : "text-gray-400"
+                              }`}
+                            >
+                              {step.label}
+                            </span>
+                          </div>
                         </div>
                       );
                     })}

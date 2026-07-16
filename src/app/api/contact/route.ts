@@ -43,8 +43,30 @@ export async function POST(request: Request) {
       `,
     };
 
-    // Send the email
+    // Send the email to you (Admin)
     await transporter.sendMail(mailOptions);
+
+    // 2. The Auto-Reply email to send to the Customer
+    const autoReplyOptions = {
+      from: `"ParcelKothay Support" <${process.env.CONTACT_EMAIL_USER || 'aburayhan.bpi@gmail.com'}>`,
+      to: email, // Sends to the customer who filled out the form
+      subject: `We received your message! (ParcelKothay)`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-w-lg; padding: 20px; border: 1px solid #E2E8F0; border-radius: 10px;">
+          <h2 style="color: #06B6D4;">Hello ${name},</h2>
+          <p style="color: #334155; line-height: 1.6;">Thank you for contacting <strong>ParcelKothay Support</strong>!</p>
+          <p style="color: #334155; line-height: 1.6;">This is an automated email to confirm that we have received your message. Our support team will review your request and get back to you as soon as possible (usually within 2-4 hours during business days).</p>
+          <br/>
+          <p style="color: #334155; line-height: 1.6;"><strong>Your Message Details:</strong><br/>
+          <i>"${message}"</i></p>
+          <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 20px 0;" />
+          <p style="font-size: 12px; color: #64748B;">Please do not reply directly to this automated email.</p>
+        </div>
+      `,
+    };
+
+    // Send the auto-reply to the customer
+    await transporter.sendMail(autoReplyOptions);
 
     return NextResponse.json({ success: true, message: "Email sent successfully!" });
 

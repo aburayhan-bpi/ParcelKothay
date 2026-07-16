@@ -106,11 +106,12 @@ export async function GET(request: Request) {
         trackingNumber: packageData.mailNo || trackingNumber.toUpperCase(),
         status: statusKeyword,
         progress: progress,
-        originCountry: packageData.originCountry || "Unknown",
-        destinationCountry: packageData.destCountry || "Unknown",
-        shippingCarriers: [packageData.mailNoSource || "International Carrier"],
-        timeInTransit:
-          packageData.daysNumber?.replace(/[^0-9]/g, "") + " Days" || "Pending",
+        originCountry: packageData.originCountry || "-",
+        destinationCountry: packageData.destCountry || "-",
+        shippingCarriers: [packageData.mailNoSource || "EXTERNAL"],
+        timeInTransit: packageData.daysNumber
+          ? packageData.daysNumber.replace(/[^0-9]/g, "") + " Days"
+          : "-",
         events: formattedEvents,
       },
     };
