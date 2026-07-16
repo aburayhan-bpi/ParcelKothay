@@ -18,8 +18,52 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: WEBSITE_DETAILS.SITE_NAME,
+  metadataBase: new URL(WEBSITE_DETAILS.SITE_URL),
+  title: {
+    default: WEBSITE_DETAILS.SITE_NAME,
+    template: `%s | ${WEBSITE_DETAILS.SITE_NAME}`,
+  },
   description: WEBSITE_DETAILS.SITE_DESCRIPTION,
+  keywords: [
+    "parcel tracking",
+    "logistics",
+    "global tracking",
+    "courier tracker",
+    "aliexpress tracking",
+    "shipment tracking",
+    "ParcelKothay"
+  ],
+  authors: [{ name: "ParcelKothay Team" }],
+  creator: "ParcelKothay",
+  publisher: "ParcelKothay",
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: WEBSITE_DETAILS.SITE_URL,
+    title: WEBSITE_DETAILS.SITE_NAME,
+    description: WEBSITE_DETAILS.SITE_DESCRIPTION,
+    siteName: WEBSITE_DETAILS.SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: WEBSITE_DETAILS.SITE_NAME,
+    description: WEBSITE_DETAILS.SITE_DESCRIPTION,
+    creator: "@parcelkothay",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

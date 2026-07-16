@@ -83,9 +83,7 @@ export const WEBSITE_DETAILS = {
   SITE_DASHBOARD_TITLE: "ParcelKothay — Tracker",
   SITE_DASHBOARD_SUBTITLE: "REAL-TIME PARCEL TRACKING",
   SITE_LOGO: "/brand-logo.png",
-  SITE_FAVICON: "/logo.png",
-  AVATAR1: "/placeholder/avatar1.jpg",
-  AVATAR2: "/placeholder/avatar2.jpg",
+  SITE_URL: "https://parcelkothay.pro.bd",
 };
 
 export const paginationLimit = 25;
