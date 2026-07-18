@@ -1,5 +1,6 @@
 import { Mail, MessageCircle, PackageSearch, Phone } from "lucide-react";
 import Link from "next/link";
+import { LiveCounter } from "@/components/LiveCounter";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -37,8 +38,11 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="text-slate-400 text-xs sm:text-sm font-medium tracking-wide shrink-0 order-3 lg:order-0 text-center lg:text-right">
-          &copy; {currentYear} ParcelKothay. All rights reserved.
+        <div className="flex flex-col items-center lg:items-end gap-3 order-3 lg:order-0 text-center lg:text-right shrink-0">
+          <div className="text-slate-400 text-xs sm:text-sm font-medium tracking-wide">
+            &copy; {currentYear} ParcelKothay. All rights reserved.
+          </div>
+          <LiveCounter />
         </div>
       </div>
     </footer>
