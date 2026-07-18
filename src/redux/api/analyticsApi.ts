@@ -2,7 +2,7 @@ import { baseApi } from "./baseApi";
 
 export const analyticsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getAnalytics: builder.query<{ success: boolean; activeUsers: number; totalVisits: number }, void>({
+    getAnalytics: builder.query<{ success: boolean; activeUsers: number; totalVisits: number; todayVisits: number }, void>({
       query: () => "/analytics",
       providesTags: ["Analytics"],
     }),
