@@ -17,10 +17,15 @@ export async function GET() {
     // Get the total visits counter
     const totalVisits = await redis.get<number>("parcelkothay_total_visits") || 0;
 
+    // Get today's visits counter
+    const todayDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
+    const todayVisits = await redis.get<number>(`parcelkothay_visits_${todayDate}`) || 0;
+
     return NextResponse.json({
       success: true,
       activeUsers,
       totalVisits,
+      todayVisits,
     });
   } catch (error) {
     console.error("Analytics GET Error:", error);
@@ -50,8 +55,13 @@ export async function POST(request: Request) {
     }
 
     if (action === "visit") {
-      // User just loaded the page for the first time
+      // Get today's date in Bangladesh timezone
+      const todayDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date()); // Returns YYYY-MM-DD
+      
+      // Increment both total visits and today's visits
       await redis.incr("parcelkothay_total_visits");
+      await redis.incr(`parcelkothay_visits_${todayDate}`);
+      
       return NextResponse.json({ success: true });
     }
 
